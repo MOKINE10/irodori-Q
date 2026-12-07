@@ -55,7 +55,7 @@ $env:PYTHONUTF8 = '1'
 .\.venv\Scripts\python.exe my_tts_batch.py --device cuda --input script.txt
 ```
 
-セットアップ・CPU利用の条件は [Mac/CLIの手順](my_tts_usage.md) と [Windowsの手順](windows.md) を参照してください。参照音声と初回モデル取得はエージェントの種類にかかわらず必要です。
+セットアップ・CPU利用の条件は [Mac/CLIの手順](my_tts_usage.md) と [Windowsの手順](windows.md) を参照してください。初回モデル取得はエージェントの種類にかかわらず必要です。参照音声は任意で、指定ファイルがなければUIと同じ参照なしモードで生成します。
 
 エージェントの応答終了後も編集サーバーは起動したままにします。停止の依頼があった場合は `scripts/manage_authoring.py stop`、続いて `status` で確認します。
 

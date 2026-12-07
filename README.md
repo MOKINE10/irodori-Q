@@ -28,7 +28,7 @@ bash scripts/setup_my_tts.sh
 
 Python・uv・依存ライブラリはプロジェクト内に配置します。インターネット接続と利用可能なGit、数GB以上の空き容量が必要です。
 
-**参照音声は付属しません。** 使用する権利を持つ音声を `reference.wav` としてルートに置いてください。録音用の汎用台本は [reference_script.txt](reference_script.txt) にあります。参照先は [my_tts.md](my_tts.md) の `reference` で変更できます。
+**参照音声は付属しません。** `reference.wav`（configの `reference` で指定したファイル）がない場合は、Irodori-TTS UIと同じ参照なしモード（`no_ref=True`）で生成します。固定の話者を指定する機能ではないため、生成ごと・行ごとに声質が変わる可能性があります。声を合わせたい場合は、使用する権利を持つ音声を `reference.wav` としてルートに置いてください。録音用の汎用台本は [reference_script.txt](reference_script.txt) にあります。参照先は [my_tts.md](my_tts.md) の `reference` で変更できます。存在する音声ファイルが壊れている場合はエラーにし、参照なしへ自動変更しません。
 
 ```bash
 ./.venv/bin/python my_tts_batch.py --check

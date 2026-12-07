@@ -80,4 +80,4 @@ if ($Device -eq 'cuda') {
 } else {
     Write-Host 'CPU mode requires model_precision: fp32 in my_tts.md and --device cpu.'
 }
-Write-Host 'Ready. Supply your own reference.wav; model weights download on first batch generation.'
+Write-Host 'Ready. reference.wav is optional (no-reference mode if absent). Models download on first batch generation.'

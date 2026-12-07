@@ -10,7 +10,7 @@
     },
     {
       "path": "AGENTS.md",
-      "sha256": "42e02afcaa89b831619b7043bd587e54df731be98f40a8f4f909a39280599cbd"
+      "sha256": "a5562d6361f4fafeb6ed85c65ec035b3291bda36a1123964ddb06326fdd253be"
     },
     {
       "path": "LICENSE",
@@ -22,7 +22,7 @@
     },
     {
       "path": "README.md",
-      "sha256": "14bb67bce60d022996774fcb75f52edc3f1147cd4cc78f8736d387d82098005d"
+      "sha256": "128ed04a5ab2d5c75796b6567b40ab8b8e72d590e9f747174646ecea474ad2ca"
     },
     {
       "path": "THIRD_PARTY_NOTICES.md",
@@ -122,7 +122,7 @@
     },
     {
       "path": "docs/agents.md",
-      "sha256": "ef6a4aafb72dc2909429bdf883c6acd57a6b03255f3da35d032dcb058cc0950a"
+      "sha256": "53e48cb5db95dcc16b5057b16b912e05d8fc7db7ed2308ed50a2a5393a5a6e3b"
     },
     {
       "path": "docs/meanflow.md",
@@ -130,11 +130,11 @@
     },
     {
       "path": "docs/my_tts_authoring_usage.md",
-      "sha256": "2b654c2b5220ea9731162cc71031e0904915a2aab272677a3214ad4aeb7b1df5"
+      "sha256": "770a25b22d564bcf16149240e3ee286e1a3f66b5c942eaba4d73624cce785bc1"
     },
     {
       "path": "docs/my_tts_usage.md",
-      "sha256": "dfa07085a7b3e9f5cb1226fbc90386895bc246600813e8b7724e9e74542cd76c"
+      "sha256": "3444c9b6b3b0fc49c44439ee94632e6248b39fb33d39ca9d77e2043370cd12b4"
     },
     {
       "path": "docs/parameters.md",
@@ -142,7 +142,7 @@
     },
     {
       "path": "docs/windows.md",
-      "sha256": "85e16ba50cfb725d3e71b0ab882ff6d9daa15ced1f9a4ae708d0106de735aa36"
+      "sha256": "c239a10fe2cc459d1d8a18a616e943830213757ada53056aa9523e5004ac7dab"
     },
     {
       "path": "gradio_app.py",
@@ -242,11 +242,11 @@
     },
     {
       "path": "my_tts.md",
-      "sha256": "ae30564294528a019b3767776e245ca71e12e586f613f9241b0122776c99fa3f"
+      "sha256": "e7a8fe07a05952925b7c6f57e225f7c8c3cd21832b13edbb38a1d1dbfd0e5518"
     },
     {
       "path": "my_tts_authoring.md",
-      "sha256": "9db97d05d9cb7dd26b25dee694e32f860c74c35628e3938efaae48b51c522dfb"
+      "sha256": "1135761052ea5d8d70d0dddfa8b9f431f01b3f320f5271a3c05ec5a8f78b5061"
     },
     {
       "path": "my_tts_authoring.py",
@@ -254,7 +254,7 @@
     },
     {
       "path": "my_tts_batch.py",
-      "sha256": "d9d51afdb4a82b9fe562e0f486d6e229bd07faeec7659ab95bcbf4d0c4b9c2fb"
+      "sha256": "be83759d83c1d97c0c2416ce1796c60f3e2e6264ebaef9a6ff06fb7ef1ca7c81"
     },
     {
       "path": "prepare_manifest.py",
@@ -286,7 +286,7 @@
     },
     {
       "path": "scripts/setup_my_tts.ps1",
-      "sha256": "5921c2fc087e41c19e0ae7a7f5801ab2aef6980f79eabbaa1372657518e4cb1a"
+      "sha256": "50c59a86d118312ca82b280805bf0fa2530821ba75ef41f59603aec6ce1525af"
     },
     {
       "path": "scripts/setup_my_tts.sh",
@@ -315,6 +315,10 @@
     {
       "path": "tests/test_my_tts_batch.py",
       "sha256": "4e7adbe8bd908c3aaa3d390c756aeea77ff2804317b39dfa074e4b91dc8f2ae2"
+    },
+    {
+      "path": "tests/test_no_reference.py",
+      "sha256": "9a911fc50c148827396874cab496db2b5214115cea04667f673dd7c1c98b5731"
     },
     {
       "path": "tests/test_parallel_batch.py",

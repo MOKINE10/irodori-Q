@@ -16,7 +16,7 @@ powershell -NoProfile -ExecutionPolicy Bypass -File .\scripts\setup_my_tts.ps1 -
 
 この `ExecutionPolicy` 指定は起動するPowerShellプロセスだけに適用します。スクリプトは公式リリースのuvをチェックサム付きで取得し、プロジェクト内にPython 3.10とCUDA版PyTorchなどの依存環境を用意します。GPUを検出できなければエラーにし、CPUへ自動変更しません。
 
-使用する権利のある参照音声を `reference.wav` に置き、台本をUTF-8で `script.txt` に保存します。既定の `model_precision: fp16` を使用します。
+台本をUTF-8で `script.txt` に保存します。参照音声は任意です。指定された `reference.wav` がなければIrodori-TTS UIと同じ参照なしモードで生成します。声を合わせたい場合は、使用する権利のある参照音声を置いてください。既定の `model_precision: fp16` を使用します。
 
 ```powershell
 $env:PYTHONUTF8 = '1'

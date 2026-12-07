@@ -110,7 +110,7 @@ class BatchProgress:
 @dataclass(frozen=True)
 class Config:
     model: str
-    reference: Path
+    reference: Path | None
     max_seconds: float = DEFAULT_MAX_SECONDS
     mp3_bitrate_kbps: int = DEFAULT_MP3_BITRATE_KBPS
     batch_size: int = DEFAULT_BATCH_SIZE
@@ -167,8 +167,9 @@ def load_config(path: Path) -> Config:
     reference = Path(values["reference"]).expanduser()
     if not reference.is_absolute():
         reference = path.resolve().parent / reference
-    if not reference.is_file():
-        raise FileNotFoundError(f"参照音声が見つかりません: {reference}")
+    if reference.exists() and not reference.is_file():
+        raise ValueError(f"参照音声はファイルを指定してください: {reference}")
+    reference = reference.resolve() if reference.is_file() else None
     model = DEFAULT_MODEL if values["model"] == "default" else values["model"]
     bitrate = validate_mp3_bitrate(values.get("mp3_bitrate_kbps", DEFAULT_MP3_BITRATE_KBPS))
     size = values.get("batch_size", DEFAULT_BATCH_SIZE)
@@ -187,7 +188,7 @@ def load_config(path: Path) -> Config:
         raise ValueError("silence_threshold_dbは数値、leading_padding_msは整数で指定してください。") from exc
     if not math.isfinite(threshold) or not -90 <= threshold <= -20 or not 0 <= padding <= 1000:
         raise ValueError("silence_threshold_dbは-90〜-20、leading_padding_msは0〜1000で指定してください。")
-    return Config(model=model, reference=reference.resolve(), max_seconds=max_seconds, mp3_bitrate_kbps=bitrate, batch_size=int(size), model_precision=precision,
+    return Config(model=model, reference=reference, max_seconds=max_seconds, mp3_bitrate_kbps=bitrate, batch_size=int(size), model_precision=precision,
                   trim_leading_silence=trim == "true", silence_threshold_db=threshold, leading_padding_ms=padding)
 
 
@@ -271,8 +272,8 @@ def check_environment(config: Config) -> dict:
     import soundfile
     from irodori_tts.inference_runtime import default_runtime_device
 
-    info = soundfile.info(str(config.reference))
-    if info.frames <= 0 or info.samplerate <= 0:
+    info = soundfile.info(str(config.reference)) if config.reference is not None else None
+    if info is not None and (info.frames <= 0 or info.samplerate <= 0):
         raise ValueError(f"参照音声が空または不正です: {config.reference}")
     return {
         "python": sys.executable,
@@ -286,12 +287,14 @@ def check_environment(config: Config) -> dict:
         "trim_leading_silence": config.trim_leading_silence,
         "silence_threshold_db": config.silence_threshold_db,
         "leading_padding_ms": config.leading_padding_ms,
-        "reference": str(config.reference),
-        "reference_seconds": round(info.duration, 3),
+        "reference": str(config.reference) if config.reference is not None else None,
+        "reference_seconds": round(info.duration, 3) if info is not None else None,
+        "voice_mode": "reference" if info is not None else "no_reference",
         "versions": {name: importlib.metadata.version(name) for name in (
             "torch", "torchaudio", "transformers", "dacvae", "soundfile", "lameenc"
         )},
-        "note": "依存ライブラリと参照音声を確認しました。モデルのロード・音声生成は行っていません。",
+        "note": ("依存ライブラリと参照音声を確認しました。" if info is not None else
+                 "依存ライブラリを確認しました。参照音声なしで生成します。") + "モデルのロード・音声生成は行っていません。",
     }
 
 
@@ -322,6 +325,8 @@ class IrodoriBackend:
         )
 
         self.reference = config.reference
+        if self.reference is None:
+            print("参照音声がないため、Irodori-TTS UIと同じ参照なしモード（no_ref=True）で生成します。", flush=True)
         self.max_seconds = config.max_seconds
         model_device = select_model_device(device)
         print(f"モデルを準備します: {config.model}（実行デバイス: {model_device}）", flush=True)
@@ -354,7 +359,8 @@ class IrodoriBackend:
         from irodori_tts.inference_runtime import SamplingRequest
 
         result = self.runtime.synthesize(SamplingRequest(
-            text=text, ref_wav=str(self.reference), max_seconds=self.max_seconds,
+            text=text, ref_wav=str(self.reference) if self.reference is not None else None,
+            no_ref=self.reference is None, max_seconds=self.max_seconds,
             reject_truncation=True,
         ), log_fn=lambda message: print(message, flush=True))
         return self.save_result(result, path)
@@ -371,7 +377,8 @@ class IrodoriBackend:
         else:
             save_wav(path, audio, result.sample_rate)
         return {
-            "reference": str(self.config.reference),
+            "reference": str(self.config.reference) if self.config.reference is not None else None,
+            "voice_mode": "reference" if self.config.reference is not None else "no_reference",
             "leading_trim_seconds": round(removed, 6),
             "model_precision": self.config.model_precision,
             "mp3_bitrate_kbps": self.config.mp3_bitrate_kbps,
@@ -390,7 +397,8 @@ class IrodoriBackend:
             return [self.generate(text, path) for text, path in zip(texts, paths)]
         try:
             results = self.runtime.synthesize_batch([
-                SamplingRequest(text=text, ref_wav=str(self.reference), max_seconds=self.max_seconds,
+                SamplingRequest(text=text, ref_wav=str(self.reference) if self.reference is not None else None,
+                                no_ref=self.reference is None, max_seconds=self.max_seconds,
                                 reject_truncation=True) for text in texts
             ], log_fn=lambda message: print(message, flush=True))
         except RuntimeError as exc:
@@ -492,7 +500,7 @@ def run_batch(
         "trim_leading_silence": config.trim_leading_silence,
         "silence_threshold_db": config.silence_threshold_db,
         "leading_padding_ms": config.leading_padding_ms,
-        "reference": str(config.reference),
+        "reference": str(config.reference) if config.reference is not None else None,
         "workers": 1,
         "model_precision": config.model_precision,
         "batch_size": config.batch_size,
@@ -593,7 +601,7 @@ def main(argv: list[str] | None = None) -> int:
         output_dir = run_directory(args.output_dir.resolve(), started_at, create=not args.dry_run)
         if args.dry_run:
             print(json.dumps({
-                "model": config.model, "reference": str(config.reference),
+                "model": config.model, "reference": str(config.reference) if config.reference is not None else None,
                 "max_seconds": config.max_seconds,
                 "mp3_bitrate_kbps": config.mp3_bitrate_kbps,
                 "batch_size": config.batch_size,
