@@ -22,7 +22,7 @@
     },
     {
       "path": "README.md",
-      "sha256": "4ff4c47f3a3111f6e2827cc4b164a09242cbe0b1fbfb470b458b2dc38e4d3691"
+      "sha256": "14bb67bce60d022996774fcb75f52edc3f1147cd4cc78f8736d387d82098005d"
     },
     {
       "path": "THIRD_PARTY_NOTICES.md",
@@ -121,6 +121,10 @@
       "sha256": "717d67e5b81fd4298c5a684b87019d162db66dc7cfd476408982ce389e750a46"
     },
     {
+      "path": "docs/agents.md",
+      "sha256": "ef6a4aafb72dc2909429bdf883c6acd57a6b03255f3da35d032dcb058cc0950a"
+    },
+    {
       "path": "docs/meanflow.md",
       "sha256": "cc3ec57f0d5307d1f2befe22aa1ee55719aa7a6c181fa296703c9ffc3262a503"
     },
@@ -130,7 +134,7 @@
     },
     {
       "path": "docs/my_tts_usage.md",
-      "sha256": "c88b203123f576f6261ef75007465bc8ab1148aede2703b82146f19fec5889d2"
+      "sha256": "dfa07085a7b3e9f5cb1226fbc90386895bc246600813e8b7724e9e74542cd76c"
     },
     {
       "path": "docs/parameters.md",
@@ -238,7 +242,7 @@
     },
     {
       "path": "my_tts.md",
-      "sha256": "24f1f9b2b81be32c6221a67c45760b2779ba6d3c65aa7a2d760df811939dc923"
+      "sha256": "ae30564294528a019b3767776e245ca71e12e586f613f9241b0122776c99fa3f"
     },
     {
       "path": "my_tts_authoring.md",
@@ -278,7 +282,7 @@
     },
     {
       "path": "scripts/prepare_public_release.py",
-      "sha256": "e9eed11b850c4f9d69c8acaff645a2fb0ee008013fac54a46acbbce2a5fbc8c1"
+      "sha256": "ea4057552849277f7cb975f8891b9b60d4572f31c464050a75eb082708de2ccd"
     },
     {
       "path": "scripts/setup_my_tts.ps1",

@@ -17,7 +17,7 @@ FILES = (
     'docs/meanflow.md', 'docs/parameters.md', 'docs/my_tts_usage.md',
     'docs/my_tts_authoring_usage.md', 'scripts/setup_my_tts.sh',
     'scripts/manage_authoring.py', 'scripts/prepare_public_release.py',
-    'scripts/setup_my_tts.ps1', 'docs/windows.md',
+    'scripts/setup_my_tts.ps1', 'docs/windows.md', 'docs/agents.md',
 )
 PATTERNS = ('irodori_tts/*.py', 'configs/*.yaml', 'tests/test_*.py')
 
