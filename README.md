@@ -97,6 +97,6 @@ CLIのテキストファイルには起動フレーズを含めません。
 
 ## ライセンス・謝辞
 
-コードは [MIT License](LICENSE)。Irodori-TTS の著作権表示とライセンスを保持しています。本リポジトリにはIrodori-TTSのソースと本ツールの変更を含みます。ベースのコミットは `382205679ebc32295b7d1bfb329327d04c8f4eed` です。
+コードは [MIT License](LICENSE)。Irodori-TTSの著作権表示を保持し、irodori-Qの追加・変更部分もMITで公開します。本リポジトリにはIrodori-TTSのソースと本ツールの変更を含みます。ベースのコミットは `382205679ebc32295b7d1bfb329327d04c8f4eed` です。
 
-モデル・依存ライブラリにはそれぞれの利用条件が適用されます。モデルの条件は [モデルカード](https://huggingface.co/Aratako/Irodori-TTS-v4.1-Small) を確認してください。モデルの重みは同梱しません。
+モデル・依存ライブラリにはそれぞれの利用条件が適用され、すべてがMITになるわけではありません。[主な第三者コンポーネントの案内](THIRD_PARTY_NOTICES.md) を参照してください。モデルはMIT表記に加え、本人の明示的同意のない声の模倣や、誤認を意図した合成音声などを禁じる倫理的制限を [モデルカード](https://huggingface.co/Aratako/Irodori-TTS-v4.1-Small) に記載しています。モデルの重みは同梱しません。

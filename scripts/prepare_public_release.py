@@ -8,6 +8,7 @@ import shutil
 ROOT = Path(__file__).resolve().parents[1]
 FILES = (
     '.gitignore', '.python-version', 'LICENSE', 'README.md', 'README.irodori.md',
+    'THIRD_PARTY_NOTICES.md',
     'pyproject.toml', 'uv.lock', 'requirements.txt', 'AGENTS.md',
     'my_tts.md', 'my_tts_authoring.md', 'my_tts_batch.py', 'my_tts_authoring.py',
     'authoring_ui.html', 'authoring_ui.js', 'reference_script.txt',

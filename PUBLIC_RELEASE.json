@@ -14,7 +14,7 @@
     },
     {
       "path": "LICENSE",
-      "sha256": "dfd47cc99fd79cced8e0cab04ed81f70b3d4f2f475a75746b341671bd3991c00"
+      "sha256": "6d8d95488ea4f5608bcfad58f297ce9bdd94b823e081b237331dcea5045f8739"
     },
     {
       "path": "README.irodori.md",
@@ -22,7 +22,11 @@
     },
     {
       "path": "README.md",
-      "sha256": "188bdef1ff410c364c674aa73acc3051f3976278e6584ee18cded8e019b6d4d8"
+      "sha256": "4ff4c47f3a3111f6e2827cc4b164a09242cbe0b1fbfb470b458b2dc38e4d3691"
+    },
+    {
+      "path": "THIRD_PARTY_NOTICES.md",
+      "sha256": "931aab749e4b09554402e62eb0d0cbb3bcaa80ec36ae0151d68570990b25ce5e"
     },
     {
       "path": "authoring_ui.html",
@@ -274,7 +278,7 @@
     },
     {
       "path": "scripts/prepare_public_release.py",
-      "sha256": "16db8c1c5ab9eed219cdbf07fb54cfcb55d0796542d9ba4842c378312d3b67ec"
+      "sha256": "e9eed11b850c4f9d69c8acaff645a2fb0ee008013fac54a46acbbce2a5fbc8c1"
     },
     {
       "path": "scripts/setup_my_tts.ps1",
